@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.contentvitals/seo",
+  "title": "ContentVitals SEO checks",
+  "description": "Free SEO checks of a live site: what to fix first, indexing, schema, robots.txt, AI crawlers, links.",
+  "version": "1.0.0",
+  "websiteUrl": "https://contentvitals.ai/docs/mcp",
+  "icons": [{ "src": "https://contentvitals.ai/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://contentvitals.ai/mcp" }]
+}

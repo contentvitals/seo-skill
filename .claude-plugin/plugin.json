@@ -1,0 +1,22 @@
+{
+  "name": "contentvitals",
+  "displayName": "ContentVitals",
+  "version": "1.0.0",
+  "description": "Finds the most serious SEO problem on your live site and fixes it in your code, as one small pull request.",
+  "author": {
+    "name": "ContentVitals",
+    "url": "https://contentvitals.ai"
+  },
+  "homepage": "https://contentvitals.ai/docs/mcp",
+  "repository": "https://github.com/contentvitals/seo-skill",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "technical-seo",
+    "structured-data",
+    "robots-txt",
+    "internal-links"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://contentvitals.ai/privacy"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "contentvitals",
+  "description": "SEO fixes for sites whose pages live in a repo",
+  "owner": { "name": "ContentVitals", "url": "https://contentvitals.ai" },
+  "plugins": [
+    {
+      "name": "contentvitals",
+      "source": "./",
+      "description": "Finds the most serious SEO problem on your live site and fixes it in your code, as one small pull request."
+    }
+  ]
+}

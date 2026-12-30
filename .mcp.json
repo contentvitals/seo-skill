@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "contentvitals": {
+      "type": "http",
+      "url": "https://contentvitals.ai/mcp"
+    }
+  }
+}
