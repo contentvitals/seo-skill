@@ -12,7 +12,7 @@ One problem, one small change, one pull request. The owner of the site decides, 
 
 Use the address they gave you. Without one, look in the repo: `site` in `astro.config`, `metadataBase` in Next.js, a `CNAME` file, `homepage` in `package.json`, or the README. If you aren't sure, ask.
 
-Then make sure that this repo makes that site: find the title of the live home page in the code. If the text comes from a CMS or a database, or this is another repo, say so. You can still check the site, but stop after step 3 and tell them what to change and where.
+Then make sure that this repo makes that site: find the title of the live home page in the code. If the text comes from a CMS or a database, or this is another repo, say so. You can still check the site, but stop after step 3 and tell them what to change and where. When this repo makes the site and only the titles or descriptions come from a CMS, tell them about the skill `set-up-seo-file`: after it, those can change in the repo too. If the site already has a `seo.yaml`, change them there and go on.
 
 ## 2. Check the live site
 
