@@ -15,7 +15,7 @@ claude plugin install contentvitals@contentvitals
 
 This adds the skill and our [MCP server](https://contentvitals.ai/docs/mcp), which does the checks.
 
-**Other agents** that read [Agent Skills](https://agentskills.io): copy the folder [`skills/fix-seo`](skills/fix-seo) to where your agent looks for skills. It works without the MCP server too, through our [API](https://contentvitals.ai/docs/api). We've only tried it with Claude Code.
+**Other agents** that read [Agent Skills](https://agentskills.io): copy the folders in [`skills`](skills) to where your agent looks for skills. It works without the MCP server too, through our [API](https://contentvitals.ai/docs/api). We've only tried it with Claude Code.
 
 ## Use it
 
@@ -42,7 +42,19 @@ Or start it yourself with `/contentvitals:fix-seo example.com`. You can also ask
 - Structured data that misses what Google requires, or that Google retired
 - Pages that mention another page without linking to it
 
-It works best when your pages are files in the repo, as with Astro, Next.js, Hugo and similar. With text from a CMS, it tells you what to change instead.
+It works best when your pages are files in the repo, as with Astro, Next.js, Hugo and similar. With text from a CMS, it tells you what to change instead, or you set up a file for that first.
+
+## Titles from a CMS
+
+Do your titles come from Sanity, another CMS or your own admin? Then ask once:
+
+```text
+Set up seo.yaml for example.com
+```
+
+Or start it with `/contentvitals:set-up-seo-file`. Your agent adds a file to your repo that your site reads before the CMS. It starts empty, so nothing changes on your site. After that, titles, descriptions and meta tags can change with a pull request, by your agent or by [ContentVitals](https://contentvitals.ai/cms-seo). [How the file works](https://contentvitals.ai/docs/seo-file).
+
+Without the plugin, give your agent this link: <https://github.com/contentvitals/seo-skill/blob/main/skills/set-up-seo-file/SKILL.md>
 
 ## What it doesn't do
 
