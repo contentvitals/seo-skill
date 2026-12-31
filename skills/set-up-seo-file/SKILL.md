@@ -14,6 +14,8 @@ The site looks in `seo.yaml` for the path of the page, and uses the texts there 
 
 Make sure that this repo makes the site: find the site's name or a shared text of the live home page in the code. If the code isn't here, as with a hosted WordPress, Webflow or Wix site, say so and stop.
 
+If the site has several languages, see how they differ in the address. Each needs its own path, like `/pricing` and `/es/pricing`. The file can't tell them apart when they share one: with `?lang=es`, with a cookie, or with a domain for each language from the same code. If that is the case, say so and stop.
+
 Then see where titles come from. If all of them are written out in the repo, the file isn't needed: say so and stop. If only some come from a CMS, it is needed, and it should then work for all public pages. If there is a `seo.yaml` or `seo.yml` already, read how the site uses it and only add what is missing.
 
 ## 2. Find every place that writes the head
@@ -35,6 +37,8 @@ Pages with `noindex`, an admin or a login don't need it.
 ```
 
 - The key is the path, without the domain and without a slash at the end. The home page is `/`.
+- It is the path that visitors see, with the language if the address has it: `/es/pricing`. A main language without one in its address has none here either, also when the code has a `[locale]` for it.
+- It is written as people read it: `/es/guía`, not `/es/gu%C3%ADa`.
 - `title` is the whole title, exactly as it is in the `<title>` tag. The site adds nothing to it, no name and no ending, and doesn't cut it.
 - `description` is used as it is too.
 - `meta` has other tags by name, such as `og:image` or `twitter:card`. Names that start with `og:` or `article:` are a `property`, others a `name`. It isn't for tags that belong to the whole site, like `viewport` or a Google verification.
@@ -51,6 +55,7 @@ Short examples for Next.js, Astro and Rails are at https://contentvitals.ai/docs
 - **Add what the file asks for.** A description or a tag under `meta` that the page doesn't have yet is added.
 - **Replace tags, never add a second one.** When a page has a tag several times, such as `article:tag`, one entry replaces them all. `og:image` doesn't change `twitter:image`.
 - **Only the path counts.** `/blog?page=2` uses the entry of `/blog`.
+- **Decode the path before you look it up.** Browsers send `/es/guía` as `/es/gu%C3%ADa`. Rails gives you the second one in `request.path`, and so does Next.js up to version 15 in `params`. Do it also when no address has an accent today.
 - **Read the file once,** when the site builds or starts, not on every request. In development, a restart may be needed.
 - **A mistake in the file has to be noticed before it goes live:** broken YAML, a key that isn't a path or ends with a slash, an unknown field, an empty text, or the same path twice. Many YAML readers silently keep the last of two. Find out what really stops a deploy in this repo: a test only helps when the deploy waits for it. Otherwise read the file in the build or when the site starts.
 - **The file has to be there in production.** Look at the Dockerfile, `.dockerignore`, and what a serverless build takes along.
@@ -62,7 +67,9 @@ Short examples for Next.js, Astro and Rails are at https://contentvitals.ai/docs
 1. Before you change the code, save the title and all meta tags of one page of each kind, from the site on your computer.
 2. With the empty file, they have to be exactly the same.
 3. Add one entry for a page of each kind, with a title, a description and one `meta` tag. Each page has to show them, once each. Put a quote, a colon and an `&` in one of them.
-4. Take those entries out again.
+4. With several languages, do the same for one page in each language. The same page in the other languages has to stay as it was.
+5. If the site has addresses with accents or another alphabet, do it for one of those too. If not, test the code that looks up the path with `/es/gu%C3%ADa`.
+6. Take those entries out again.
 
 Add tests in the way the repo already tests things: a page in the file, a page that isn't, and the real file can be read. Run the checks of the repo.
 
